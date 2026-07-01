@@ -6,6 +6,7 @@ import {
 import { Home } from "./pages/Home";
 import { Details } from "./pages/Details";
 import { SetUserName } from "./pages/SetUserName";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 type TScreensDefinitions = {
   home: undefined;
@@ -20,10 +21,26 @@ export const RoutesApp = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="home">
+      <Stack.Navigator
+        initialRouteName="home"
+        screenOptions={{ headerShown: false }}
+        screenLayout={({ children }) => <SafeAreaView>{children}</SafeAreaView>}
+      >
         <Stack.Screen name="home" component={Home} />
-        <Stack.Screen name="details" component={Details} />
-        <Stack.Screen name="setUserName" component={SetUserName} />
+        <Stack.Group
+          screenOptions={{ presentation: "formSheet", sheetCornerRadius: 24 }}
+        >
+          <Stack.Screen
+            name="details"
+            component={Details}
+            options={{ sheetAllowedDetents: [0.8, 0.95] }}
+          />
+          <Stack.Screen
+            name="setUserName"
+            component={SetUserName}
+            options={{ sheetAllowedDetents: [0.4, 0.6] }}
+          />
+        </Stack.Group>
       </Stack.Navigator>
     </NavigationContainer>
   );
