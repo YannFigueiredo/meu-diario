@@ -3,10 +3,11 @@ import {
   createNativeStackNavigator,
   NativeStackNavigationProp,
 } from "@react-navigation/native-stack";
-import { Home } from "./pages/Home";
-import { Details } from "./pages/Details";
-import { SetUserName } from "./pages/SetUserName";
+import { Home } from "./screens/Home";
+import { Details } from "./screens/Details";
+import { SetUserName } from "./screens/SetUserName";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { theme } from "./shared/theme";
 
 type TScreensDefinitions = {
   home: undefined;
@@ -23,7 +24,10 @@ export const RoutesApp = () => {
     <NavigationContainer>
       <Stack.Navigator
         initialRouteName="home"
-        screenOptions={{ headerShown: false }}
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: theme.colors.background },
+        }}
         screenLayout={({ children }) => <SafeAreaView>{children}</SafeAreaView>}
       >
         <Stack.Screen name="home" component={Home} />
