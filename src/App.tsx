@@ -12,23 +12,19 @@ import * as SplashScreen from "expo-splash-screen";
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
-  const [loaded, error] = useFonts({
+  const [loaded, err] = useFonts({
     regular: Inter_400Regular,
     regularItalic: Inter_400Regular_Italic,
     extraBold: Inter_800ExtraBold,
   });
 
   useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+    if (loaded || err) SplashScreen.hideAsync();
+  }, [loaded, err]);
 
-  if (!loaded || !error) {
+  if (!loaded && err) {
     return null;
   }
 
-  return (
-    <SafeAreaView>
-      <RoutesApp />
-    </SafeAreaView>
-  );
+  return <RoutesApp />;
 }
