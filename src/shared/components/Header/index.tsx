@@ -10,9 +10,9 @@ interface IHeaderProps {
 export const Header: FC<IHeaderProps> = ({ userName }) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>
+      <Text style={{ color: styles.text.color }} variant="title">
         Olá,{" "}
-        <Text style={styles.textHighlight}>
+        <Text style={{ color: styles.textHighlight.color }} variant="title">
           {userName ? `${userName}!` : "Seu nome é?"}
         </Text>
       </Text>
