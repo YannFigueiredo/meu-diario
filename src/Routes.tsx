@@ -10,7 +10,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "./shared/theme";
 
 type TScreensDefinitions = {
-  home: undefined;
+  home: { newName: string } | undefined;
   details: {
     rate?: number;
   };
@@ -29,12 +29,26 @@ export const RoutesApp = () => {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
         screenLayout={({ children }) => (
-          <SafeAreaView style={{ flex: 1 }}>{children}</SafeAreaView>
+          <SafeAreaView edges={["top", "left", "right"]} style={{ flex: 1 }}>
+            {children}
+          </SafeAreaView>
         )}
       >
         <Stack.Screen name="home" component={Home} />
         <Stack.Group
           screenOptions={{ presentation: "formSheet", sheetCornerRadius: 24 }}
+          screenLayout={({ children }) => (
+            <SafeAreaView
+              edges={["left", "right"]}
+              style={{
+                flex: 1,
+                backgroundColor: theme.colors.paper,
+                padding: 16,
+              }}
+            >
+              {children}
+            </SafeAreaView>
+          )}
         >
           <Stack.Screen
             name="details"
@@ -44,7 +58,7 @@ export const RoutesApp = () => {
           <Stack.Screen
             name="setUserName"
             component={SetUserName}
-            options={{ sheetAllowedDetents: [0.4, 0.6] }}
+            options={{ sheetAllowedDetents: [0.5, 0.65] }}
           />
         </Stack.Group>
       </Stack.Navigator>
@@ -54,5 +68,7 @@ export const RoutesApp = () => {
 
 export type TNavigationScreenProps =
   NativeStackNavigationProp<TScreensDefinitions>;
-export type TRouteProps<T extends keyof TScreensDefinitions> =
-  RouteProp<TScreensDefinitions>;
+export type TRouteProps<T extends keyof TScreensDefinitions> = RouteProp<
+  TScreensDefinitions,
+  T
+>;
