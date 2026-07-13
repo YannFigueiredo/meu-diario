@@ -10,6 +10,10 @@ export const typography = {
     fontFamily: fonts.regular,
     fontSize: sizes.md,
   },
+  subtitleItalic: {
+    fontFamily: fonts.regularItalic,
+    fontSize: sizes.md,
+  },
   text: {
     fontFamily: fonts.regular,
     fontSize: sizes.sm,
