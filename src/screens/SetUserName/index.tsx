@@ -7,11 +7,22 @@ import { Button } from "@/shared/components/Button";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
 import { TNavigationScreenProps } from "@/Routes";
+import { saveName } from "@/shared/storage/nameStorage";
 
 export const SetUserName = () => {
   const insets = useSafeAreaInsets();
   const navigation = useNavigation<TNavigationScreenProps>();
   const [name, setName] = useState<string>("");
+
+  const handleStorageName = async () => {
+    try {
+      await saveName(name);
+
+      navigation.popTo("home", { newName: name });
+    } catch {
+      console.error("Erro ao salvar o nome. Por favor, tente novamente.");
+    }
+  };
 
   return (
     <View style={{ ...styles.container, paddingBottom: insets.bottom }}>
@@ -25,10 +36,7 @@ export const SetUserName = () => {
           onChangeValue={setName}
         />
       </View>
-      <Button
-        buttonText="Salvar"
-        onPress={() => navigation.popTo("home", { newName: name })}
-      />
+      <Button buttonText="Salvar" onPress={handleStorageName} />
     </View>
   );
 };
