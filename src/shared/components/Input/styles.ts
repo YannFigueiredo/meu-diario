@@ -10,4 +10,10 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
   },
+  buttonWithValue: {
+    color: theme.colors.text,
+  },
+  buttonWithoutValue: {
+    color: theme.colors.textPlaceholder,
+  },
 });

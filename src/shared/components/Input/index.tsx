@@ -18,6 +18,7 @@ export const Input: FC<IInputProps> = ({
   disabled,
   onChangeValue,
   value,
+  style,
   ...props
 }) => {
   return (
@@ -25,14 +26,16 @@ export const Input: FC<IInputProps> = ({
       <Text style={{ color: theme.colors.text }}>{label}</Text>
       {onPress && (
         <Pressable onPress={onPress} style={styles.baseInput}>
-          <Text style={{ color: theme.colors.textPlaceholder }}>
-            {props.placeholder}
+          <Text
+            style={value ? styles.buttonWithValue : styles.buttonWithoutValue}
+          >
+            {value ? value : props.placeholder}
           </Text>
         </Pressable>
       )}
       {!onPress && (
         <TextInput
-          style={styles.baseInput}
+          style={[styles.baseInput, style]}
           readOnly={disabled}
           maxLength={300}
           onChangeText={onChangeValue}
