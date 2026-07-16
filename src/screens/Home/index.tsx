@@ -63,7 +63,12 @@ export const Home = () => {
           {name && (
             <View style={styles.footerStarContainer}>
               {Array.from({ length: 5 }).map((_, index) => (
-                <TouchableOpacity key={index}>
+                <TouchableOpacity
+                  key={index}
+                  onPress={() =>
+                    navigation.navigate("details", { rate: index + 1 })
+                  }
+                >
                   <FontAwesome
                     name="star-o"
                     size={36}
