@@ -53,12 +53,12 @@ export const RoutesApp = () => {
           <Stack.Screen
             name="details"
             component={Details}
-            options={{ sheetAllowedDetents: [0.8, 0.95] }}
+            options={{ sheetAllowedDetents: [0.8] }}
           />
           <Stack.Screen
             name="setUserName"
             component={SetUserName}
-            options={{ sheetAllowedDetents: [0.5, 0.65] }}
+            options={{ sheetAllowedDetents: [0.5] }}
           />
         </Stack.Group>
       </Stack.Navigator>
