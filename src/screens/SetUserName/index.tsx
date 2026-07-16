@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { Text } from "@/shared/components/Text";
 import { Input } from "@/shared/components/Input";
 import { styles } from "./styles";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "@/shared/components/Button";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation } from "@react-navigation/native";
