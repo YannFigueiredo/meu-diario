@@ -8,10 +8,12 @@ import { Details } from "./screens/Details";
 import { SetUserName } from "./screens/SetUserName";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { theme } from "./shared/theme";
+import { Note } from "./shared/types/notes";
 
 type TScreensDefinitions = {
-  home: { newName: string } | undefined;
+  home: { newName?: string; newNote?: Note } | undefined;
   details: {
+    id?: number;
     rate?: number;
   };
   setUserName: undefined;
