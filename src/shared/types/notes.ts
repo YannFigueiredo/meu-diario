@@ -1,5 +1,6 @@
 export interface Note {
-  fullDate: string;
+  id: string;
+  fullDate: number;
   rate: number;
   description: string;
 }
