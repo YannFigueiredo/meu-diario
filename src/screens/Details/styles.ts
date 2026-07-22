@@ -6,14 +6,6 @@ export const styles = StyleSheet.create({
     gap: 8,
     flex: 1,
   },
-  starContainer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 8,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-  },
   actionsContainer: {
     flexDirection: "row",
     gap: 8,

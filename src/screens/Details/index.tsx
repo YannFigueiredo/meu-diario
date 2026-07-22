@@ -1,10 +1,9 @@
 import { useNavigation, useRoute } from "@react-navigation/native";
-import { TRouteProps } from "@/Routes";
-import { TouchableOpacity, View } from "react-native";
+import { TNavigationScreenProps, TRouteProps } from "@/Routes";
+import { View } from "react-native";
 import React, { useEffect, useState } from "react";
 import { styles } from "./styles";
 import { theme } from "@/shared/theme";
-import FontAwesome from "@expo/vector-icons/FontAwesome";
 import Feather from "@expo/vector-icons/Feather";
 import { Input } from "@/shared/components/Input";
 import { Button } from "@/shared/components/Button";
@@ -12,10 +11,12 @@ import { Text } from "@/shared/components/Text";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { formatDateWithHour } from "@/shared/utils/formatDate";
+import { RateSelector } from "@/shared/components/RateSelector";
+import { v4 as uuid } from "uuid";
 
 export const Details = () => {
   const insets = useSafeAreaInsets();
-  const navigation = useNavigation();
+  const navigation = useNavigation<TNavigationScreenProps>();
   const { params } = useRoute<TRouteProps<"details">>();
   const [rate, setRate] = useState<number>(0);
   const [date, setDate] = useState<Date>(new Date());
@@ -27,6 +28,17 @@ export const Details = () => {
     setShowDateTime(false);
   };
 
+  const handleSave = () => {
+    navigation.popTo("home", {
+      newNote: {
+        id: uuid(),
+        rate,
+        description,
+        fullDate: date.getTime(),
+      },
+    });
+  };
+
   useEffect(() => {
     if (params.rate) setRate(params.rate);
   }, [params.rate]);
@@ -34,21 +46,13 @@ export const Details = () => {
   return (
     <View style={{ ...styles.container, paddingBottom: insets.bottom }}>
       <Text style={styles.title}>Como está seu humor agora?</Text>
-      <View style={styles.starContainer}>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <TouchableOpacity key={index} onPress={() => setRate(index + 1)}>
-            <FontAwesome
-              name={index + 1 <= rate ? "star" : "star-o"}
-              size={36}
-              color={
-                index + 1 <= rate
-                  ? theme.colors.highlight
-                  : theme.colors.textPlaceholder
-              }
-            />
-          </TouchableOpacity>
-        ))}
-      </View>
+      <RateSelector
+        starQuantity={5}
+        onSelectRate={(rate: number) => {
+          setRate(rate);
+        }}
+        selectedRate={rate}
+      />
       <Input
         label="Data e Hora"
         onPress={() => setShowDateTime(true)}
@@ -66,16 +70,18 @@ export const Details = () => {
       />
       <View style={{ flex: 1 }} />
       <View style={styles.actionsContainer}>
-        <Button variant="danger-outlined">
-          <Feather name="trash" size={17} color={theme.colors.error} />
-        </Button>
+        {params.id && (
+          <Button variant="danger-outlined">
+            <Feather name="trash" size={17} color={theme.colors.error} />
+          </Button>
+        )}
         <Button
           variant="primary-outlined"
           buttonText="Cancelar"
           fullWidth
           onPress={() => navigation.goBack()}
         />
-        <Button buttonText="Salvar" fullWidth />
+        <Button buttonText="Salvar" onPress={handleSave} fullWidth />
       </View>
       <DateTimePickerModal
         isVisible={showDateTime}
