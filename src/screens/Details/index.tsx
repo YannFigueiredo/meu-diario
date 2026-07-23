@@ -13,6 +13,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { formatDateWithHour } from "@/shared/utils/formatDate";
 import { RateSelector } from "@/shared/components/RateSelector";
 import { v4 as uuid } from "uuid";
+import {
+  deleteNote,
+  getNote,
+  saveNote,
+  updateNote,
+} from "@/shared/storage/noteStorage";
+import { Note } from "@/shared/types/notes";
 
 export const Details = () => {
   const insets = useSafeAreaInsets();
@@ -28,20 +35,52 @@ export const Details = () => {
     setShowDateTime(false);
   };
 
-  const handleSave = () => {
-    navigation.popTo("home", {
-      newNote: {
-        id: uuid(),
-        rate,
-        description,
-        fullDate: date.getTime(),
-      },
-    });
+  const handleSave = async () => {
+    const newNote: Note = {
+      id: params?.id || uuid(),
+      rate,
+      description,
+      fullDate: date.getTime(),
+    };
+
+    if (params?.id) {
+      await updateNote(params?.id, newNote);
+    } else {
+      await saveNote(newNote);
+    }
+
+    navigation.navigate("home");
+  };
+
+  const handleDelete = async () => {
+    if (!params?.id) return;
+
+    await deleteNote(params?.id);
+
+    navigation.navigate("home");
   };
 
   useEffect(() => {
     if (params.rate) setRate(params.rate);
   }, [params.rate]);
+
+  useEffect(() => {
+    const id = params?.id;
+
+    if (!id) return;
+
+    const loadNotes = async () => {
+      const findNote = await getNote(id);
+
+      if (!findNote) return;
+
+      setDate(new Date(findNote.fullDate));
+      setDescription(findNote.description);
+      setRate(findNote.rate);
+    };
+
+    loadNotes();
+  }, [params?.id]);
 
   return (
     <View style={{ ...styles.container, paddingBottom: insets.bottom }}>
@@ -71,7 +110,7 @@ export const Details = () => {
       <View style={{ flex: 1 }} />
       <View style={styles.actionsContainer}>
         {params.id && (
-          <Button variant="danger-outlined">
+          <Button variant="danger-outlined" onPress={handleDelete}>
             <Feather name="trash" size={17} color={theme.colors.error} />
           </Button>
         )}
