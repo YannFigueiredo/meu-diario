@@ -11,6 +11,7 @@ import { Note } from "@/shared/types/notes";
 import { getName } from "@/shared/storage/nameStorage";
 import { RateSelector } from "@/shared/components/RateSelector";
 import { NoteCard } from "@/shared/components/NoteCard";
+import { getNotes } from "@/shared/storage/noteStorage";
 
 export const Home = () => {
   const navigation = useNavigation<TNavigationScreenProps>();
@@ -21,13 +22,6 @@ export const Home = () => {
   useEffect(() => {
     if (params?.newName) setName(params.newName);
   }, [params?.newName]);
-
-  useEffect(() => {
-    if (params?.newNote)
-      setNotes((prevNote) =>
-        !params?.newNote ? prevNote : [...prevNote, params?.newNote],
-      );
-  }, [params?.newNote]);
 
   useEffect(() => {
     const loadName = async () => {
@@ -41,24 +35,37 @@ export const Home = () => {
     loadName();
   }, []);
 
+  useEffect(() => {
+    const loadNotes = async () => {
+      const loadedNotes = await getNotes();
+
+      if (loadedNotes) setNotes(loadedNotes);
+    };
+
+    loadNotes();
+  }, []);
+
   return (
-    <>
+    <View style={{ flex: 1 }}>
       <Header userName={name} />
-      <View style={styles.container}>
-        <FlatList
-          data={notes}
-          contentContainerStyle={styles.container}
-          keyExtractor={(item) => item.id.toString()}
-          renderItem={({ item }) => <NoteCard note={item} />}
-          ListEmptyComponent={() => (
-            <View style={styles.homeEmptyTextContainer}>
-              <Text variant="subtitleItalic" style={styles.homeEmptyText}>
-                Você ainda não{`\n`}registrou seu humor!
-              </Text>
-            </View>
-          )}
-        />
-      </View>
+      <FlatList
+        data={notes}
+        contentContainerStyle={styles.container}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <NoteCard
+            note={item}
+            onPress={() => navigation.navigate("details", { id: item.id })}
+          />
+        )}
+        ListEmptyComponent={() => (
+          <View style={styles.homeEmptyTextContainer}>
+            <Text variant="subtitleItalic" style={styles.homeEmptyText}>
+              Você ainda não{`\n`}registrou seu humor!
+            </Text>
+          </View>
+        )}
+      />
       <Footer>
         <View style={styles.footerContainer}>
           <Text style={styles.title}>
@@ -81,6 +88,6 @@ export const Home = () => {
           )}
         </View>
       </Footer>
-    </>
+    </View>
   );
 };
