@@ -11,9 +11,9 @@ import { theme } from "./shared/theme";
 import { Note } from "./shared/types/notes";
 
 type TScreensDefinitions = {
-  home: { newName?: string; newNote?: Note } | undefined;
+  home: { newName?: string; newNote?: Note; updatedId?: string } | undefined;
   details: {
-    id?: number;
+    id?: string;
     rate?: number;
   };
   setUserName: undefined;
