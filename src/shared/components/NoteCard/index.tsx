@@ -1,6 +1,6 @@
 import { Note } from "@/shared/types/notes";
 import { FC } from "react";
-import { View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import { Text } from "../Text";
 import { RateSelector } from "../RateSelector";
 import { styles } from "./styles";
@@ -8,12 +8,19 @@ import { formatDateWithHour } from "@/shared/utils/formatDate";
 
 interface INoteCardProps {
   note: Note;
+  onPress?: () => void;
 }
 
-export const NoteCard: FC<INoteCardProps> = ({ note }) => {
+export const NoteCard: FC<INoteCardProps> = ({ note, onPress }) => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.dateText}>{formatDateWithHour(note.fullDate)}</Text>
+    <TouchableOpacity
+      activeOpacity={0.6}
+      style={styles.container}
+      onPress={onPress}
+    >
+      <Text style={styles.dateText}>
+        {formatDateWithHour(new Date(note.fullDate))}
+      </Text>
       <RateSelector
         starQuantity={5}
         selectedRate={note.rate}
@@ -26,6 +33,6 @@ export const NoteCard: FC<INoteCardProps> = ({ note }) => {
       >
         {note.description}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 };
